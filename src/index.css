@@ -1,0 +1,6 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply bg-milk text-graphite antialiased; }
+.btn { @apply inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-medium transition-colors; }
+.btn-dark { @apply bg-graphite text-milk hover:bg-black; }
+.btn-line { @apply border border-graphite/30 hover:bg-beige; }
+.field { @apply w-full rounded-md border border-graphite/20 bg-white/60 px-3 py-2.5 text-sm outline-none focus:border-sage; }
