@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import PanelArt from "../components/PanelArt";
-import { price, useProduct } from "../lib/api";
+import { mainImage, price, useProduct } from "../lib/api";
 import { useCart } from "../lib/cart";
 import { useState } from "react";
 
@@ -12,8 +12,8 @@ export default function Product() {
   if (!p) return <p className="p-10">Товар не найден. <Link className="underline" to="/catalog">В каталог</Link></p>;
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2">
-      <div className="relative flex items-center justify-center rounded-xl bg-stone p-10">
-        <PanelArt className="w-3/4" />
+      <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-stone p-10">
+        {mainImage(p) ? <img src={mainImage(p)!} alt={p.name} className="max-h-[420px] w-full object-contain" /> : <PanelArt className="w-3/4" />}
         {p.is_demo && <span className="absolute left-3 top-3 rounded bg-graphite px-2 py-1 text-xs text-milk">Демо</span>}
       </div>
       <div>

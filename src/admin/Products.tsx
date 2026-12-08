@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../lib/supabase";
+import Photos from "./Photos";
 
 const slugify = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -53,6 +54,7 @@ export default function Products() {
       {[["price_on_request", "Цена по запросу"], ["is_demo", "Демо (нельзя заказать)"], ["is_active", "Показывать в каталоге"], ["is_popular", "Популярный (на главной)"]]
         .map(([k, l]) => <label key={k} className="flex items-center gap-2"><input type="checkbox" name={k} defaultChecked={editing[k] ?? (k === "is_active" || k === "is_demo")} /> {l}</label>)}
       {err && <p role="alert" className="text-red-700">{err}</p>}
+      {editing.id ? <Photos productId={editing.id} /> : <p className="text-graphite/60">Фото можно добавить после первого сохранения товара.</p>}
       <div className="flex gap-3"><button className="btn btn-dark">Сохранить</button><button type="button" className="btn btn-line" onClick={() => setEditing(null)}>Отмена</button></div>
     </form>
   );

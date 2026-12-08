@@ -4,6 +4,7 @@ import AdminLayout from "./admin/AdminLayout";
 import Orders from "./admin/Orders";
 import Requests from "./admin/Requests";
 import Products from "./admin/Products";
+import Settings from "./admin/Settings";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="orders" element={<Orders />} />
         <Route path="requests" element={<Requests />} />
         <Route path="products" element={<Products />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
       <Route element={<Layout />}>
         <Route path="login" element={<Login />} />

@@ -5,8 +5,9 @@ export type Product = {
   id: string; name: string; slug: string; short_description: string | null; purpose: string | null;
   price: number | null; price_on_request: boolean; is_demo: boolean; is_popular: boolean;
   categories: { name: string; slug: string } | null;
+  product_images?: { storage_path: string; is_main: boolean; sort: number }[];
 };
-const COLS = "id,name,slug,short_description,purpose,price,price_on_request,is_demo,is_popular,categories(name,slug)";
+const COLS = "id,name,slug,short_description,purpose,price,price_on_request,is_demo,is_popular,categories(name,slug),product_images(storage_path,is_main,sort)";
 
 export const useProducts = (opts: { popular?: boolean; q?: string } = {}) =>
   useQuery({ queryKey: ["products", opts], queryFn: async () => {
@@ -39,3 +40,9 @@ export const useSettings = () =>
 export const price = (p: Product, cur = "UAH") =>
   p.price_on_request || p.price == null ? "Цена по запросу"
     : new Intl.NumberFormat("ru-RU", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(p.price);
+
+export const imgUrl = (path: string) => supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+export const mainImage = (p: Product): string | null => {
+  const im = [...(p.product_images ?? [])].sort((a, b) => Number(b.is_main) - Number(a.is_main) || a.sort - b.sort)[0];
+  return im ? imgUrl(im.storage_path) : null;
+};

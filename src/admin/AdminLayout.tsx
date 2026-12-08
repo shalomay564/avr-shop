@@ -15,6 +15,7 @@ export default function AdminLayout() {
             <NavLink to="/admin/orders" className={cls}>Заказы</NavLink>
             <NavLink to="/admin/requests" className={cls}>Заявки</NavLink>
             {isWorkshop(role) && <NavLink to="/admin/products" className={cls}>Товары</NavLink>}
+            {role === "admin" && <NavLink to="/admin/settings" className={cls}>Настройки</NavLink>}
             <Link to="/" className="text-graphite/70">На сайт</Link>
           </nav>
           <button className="underline" onClick={signOut}>Выйти</button>
