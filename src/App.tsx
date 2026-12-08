@@ -5,6 +5,10 @@ import Orders from "./admin/Orders";
 import Requests from "./admin/Requests";
 import Products from "./admin/Products";
 import Settings from "./admin/Settings";
+import Clients from "./admin/Clients";
+import ClientCard from "./admin/ClientCard";
+import Tasks from "./admin/Tasks";
+import Leads from "./admin/Leads";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
@@ -27,6 +31,10 @@ export default function App() {
         <Route path="orders" element={<Orders />} />
         <Route path="requests" element={<Requests />} />
         <Route path="products" element={<Products />} />
+        <Route path="clients" element={<Clients />} />
+        <Route path="clients/:id" element={<ClientCard />} />
+        <Route path="tasks" element={<Tasks />} />
+        <Route path="leads" element={<Leads />} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route element={<Layout />}>

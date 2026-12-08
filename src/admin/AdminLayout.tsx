@@ -14,6 +14,9 @@ export default function AdminLayout() {
           <nav className="flex gap-5">
             <NavLink to="/admin/orders" className={cls}>Заказы</NavLink>
             <NavLink to="/admin/requests" className={cls}>Заявки</NavLink>
+            <NavLink to="/admin/leads" className={cls}>Лиды</NavLink>
+            <NavLink to="/admin/clients" className={cls}>Клиенты</NavLink>
+            <NavLink to="/admin/tasks" className={cls}>Задачи</NavLink>
             {isWorkshop(role) && <NavLink to="/admin/products" className={cls}>Товары</NavLink>}
             {role === "admin" && <NavLink to="/admin/settings" className={cls}>Настройки</NavLink>}
             <Link to="/" className="text-graphite/70">На сайт</Link>
