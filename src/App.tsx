@@ -1,4 +1,9 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
+import Login from "./pages/Login";
+import AdminLayout from "./admin/AdminLayout";
+import Orders from "./admin/Orders";
+import Requests from "./admin/Requests";
+import Products from "./admin/Products";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
@@ -11,7 +16,14 @@ import CheckoutDone from "./pages/CheckoutDone";
 export default function App() {
   return (
     <Routes>
+      <Route path="admin" element={<AdminLayout />}>
+        <Route index element={<Navigate to="orders" replace />} />
+        <Route path="orders" element={<Orders />} />
+        <Route path="requests" element={<Requests />} />
+        <Route path="products" element={<Products />} />
+      </Route>
       <Route element={<Layout />}>
+        <Route path="login" element={<Login />} />
         <Route index element={<Home />} />
         <Route path="catalog" element={<Catalog />} />
         <Route path="product/:slug" element={<Product />} />

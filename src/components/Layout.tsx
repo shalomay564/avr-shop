@@ -20,7 +20,7 @@ export default function Layout() {
       </header>
       <main className="flex-1"><Outlet /></main>
       <footer className="border-t border-graphite/10 py-8 text-center text-xs text-graphite/60">
-        © {new Date().getFullYear()} {name}
+        © {new Date().getFullYear()} {name} · <Link to="/login" className="underline">Вход</Link>
       </footer>
     </div>
   );
