@@ -5,6 +5,7 @@ import { supabase } from "../lib/supabase";
 const FIELDS: [string, string][] = [
   ["company_name", "Название мастерской"], ["company_description", "Описание"], ["company_phone", "Телефон"],
   ["company_email", "Email"], ["company_address", "Адрес"], ["company_hours", "График работы"], ["company_telegram", "Telegram (ссылка или @имя)"],
+  ["company_legal", "Юридическая информация (для КП)"], ["company_requisites", "Реквизиты (для КП)"],
 ];
 
 export default function Settings() {
@@ -32,7 +33,7 @@ export default function Settings() {
       <p className="text-graphite/70">Пустые поля на сайте не показываются.</p>
       {FIELDS.map(([k, label]) => (
         <label key={k} className="block"><span className="text-graphite/70">{label}</span>
-          {k === "company_description"
+          {k === "company_description" || k === "company_requisites" || k === "company_legal"
             ? <textarea className="field mt-1" name={k} rows={3} defaultValue={data[k] ?? ""} />
             : <input className="field mt-1" name={k} defaultValue={data[k] ?? ""} />}
         </label>))}

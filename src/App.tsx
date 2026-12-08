@@ -9,6 +9,7 @@ import Clients from "./admin/Clients";
 import ClientCard from "./admin/ClientCard";
 import Tasks from "./admin/Tasks";
 import Leads from "./admin/Leads";
+import Quotes from "./admin/Quotes";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="clients/:id" element={<ClientCard />} />
         <Route path="tasks" element={<Tasks />} />
         <Route path="leads" element={<Leads />} />
+        <Route path="quotes" element={<Quotes />} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route element={<Layout />}>
