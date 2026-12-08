@@ -49,7 +49,7 @@ export default function Checkout() {
       {method !== "pickup" && <input className="field" name="address" placeholder="Адрес доставки" required maxLength={300} />}
       <textarea className="field" name="comment" rows={3} placeholder="Комментарий к заказу" maxLength={1000} />
       <input name="website" className="hidden" tabIndex={-1} autoComplete="off" />
-      {err && <p role="alert" className="text-sm text-red-700">{err}</p>}
+      {err && <p role="alert" className="text-sm text-red-400">{err}</p>}
       <button className="btn btn-dark" disabled={busy}>{busy ? "Отправка…" : "Отправить заказ"}</button>
       <p className="text-xs text-graphite/60">Оплата онлайн не требуется. Мастер свяжется с вами для согласования заказа.</p>
     </form>

@@ -1,6 +1,18 @@
 @tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: dark; }
 body { @apply bg-milk text-graphite antialiased; }
-.btn { @apply inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-medium transition-colors; }
-.btn-dark { @apply bg-graphite text-milk hover:bg-black; }
-.btn-line { @apply border border-graphite/30 hover:bg-beige; }
-.field { @apply w-full rounded-md border border-graphite/20 bg-white/60 px-3 py-2.5 text-sm outline-none focus:border-sage; }
+.btn { @apply inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-medium transition duration-200 active:scale-[.97]; }
+.btn-dark { @apply bg-sage text-milk hover:brightness-110 hover:shadow-[0_0_24px_-4px_rgba(245,165,36,.6)]; }
+.btn-line { @apply border border-graphite/30 hover:border-sage hover:text-sage; }
+.field { @apply w-full rounded-md border border-graphite/20 bg-stone px-3 py-2.5 text-sm outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30; }
+.grid-bg { background-image: linear-gradient(rgba(233,236,239,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(233,236,239,.04) 1px, transparent 1px); background-size: 40px 40px; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.fade-in { animation: fadeIn .35s ease both; }
+.flow { stroke-dasharray: 7 7; animation: flow .9s linear infinite; }
+.skeleton { @apply animate-pulse rounded-lg bg-stone; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; } .fade-in, .flow { animation: none; }
+}

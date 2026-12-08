@@ -51,7 +51,7 @@ export default function Photos({ productId }: { productId: string }) {
           </div>))}
       </div>
       <input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy} className="mt-3" onChange={(e) => { upload(e.target.files); e.target.value = ""; }} />
-      {msg && <p role="alert" className="mt-2 text-red-700">{msg}</p>}
+      {msg && <p role="alert" className="mt-2 text-red-400">{msg}</p>}
     </div>
   );
 }

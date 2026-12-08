@@ -28,7 +28,7 @@ export default function Login() {
       <input className="field" name="email" type="email" placeholder="Email" required autoComplete="email" />
       <input className="field" name="password" type="password" placeholder="Пароль (от 8 символов)" required minLength={8}
         autoComplete={mode === "in" ? "current-password" : "new-password"} />
-      {msg && <p role="alert" className="text-sm text-red-700">{msg}</p>}
+      {msg && <p role="alert" className="text-sm text-red-400">{msg}</p>}
       <button className="btn btn-dark w-full" disabled={busy}>{mode === "in" ? "Войти" : "Зарегистрироваться"}</button>
       <button type="button" className="text-sm underline" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
         {mode === "in" ? "Создать аккаунт" : "У меня уже есть аккаунт"}

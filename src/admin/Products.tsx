@@ -53,7 +53,7 @@ export default function Products() {
       <input className="field" name="price" type="number" min={0} step="0.01" placeholder="Цена" defaultValue={editing.price ?? ""} />
       {[["price_on_request", "Цена по запросу"], ["is_demo", "Демо (нельзя заказать)"], ["is_active", "Показывать в каталоге"], ["is_popular", "Популярный (на главной)"]]
         .map(([k, l]) => <label key={k} className="flex items-center gap-2"><input type="checkbox" name={k} defaultChecked={editing[k] ?? (k === "is_active" || k === "is_demo")} /> {l}</label>)}
-      {err && <p role="alert" className="text-red-700">{err}</p>}
+      {err && <p role="alert" className="text-red-400">{err}</p>}
       {editing.id ? <Photos productId={editing.id} /> : <p className="text-graphite/60">Фото можно добавить после первого сохранения товара.</p>}
       <div className="flex gap-3"><button className="btn btn-dark">Сохранить</button><button type="button" className="btn btn-line" onClick={() => setEditing(null)}>Отмена</button></div>
     </form>
@@ -67,7 +67,7 @@ export default function Products() {
       <ul className="mt-6 divide-y divide-graphite/10 border-y border-graphite/10 text-sm">
         {data?.filter((p) => !p.archived_at).map((p) => (
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-            <div><b>{p.name}</b> {p.is_demo && <span className="ml-1 rounded bg-graphite px-1.5 py-0.5 text-xs text-milk">Демо</span>}
+            <div><b>{p.name}</b> {p.is_demo && <span className="ml-1 rounded bg-sage px-1.5 py-0.5 text-xs text-milk">Демо</span>}
               {!p.is_active && <span className="ml-1 text-xs text-graphite/60">скрыт</span>}
               <p className="text-graphite/70">{p.price_on_request ? "Цена по запросу" : p.price}</p></div>
             <div className="flex gap-4"><button className="underline" onClick={() => setEditing(p)}>Изменить</button><button className="underline" onClick={() => archive(p)}>Скрыть</button></div>

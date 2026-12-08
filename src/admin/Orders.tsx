@@ -26,11 +26,11 @@ export default function Orders() {
     <div>
       <h1 className="text-2xl font-semibold">Заказы</h1>
       {isLoading && <p className="mt-4 text-sm">Загрузка…</p>}
-      {error && <p className="mt-4 text-sm text-red-700">Ошибка загрузки (нет прав или нет связи).</p>}
+      {error && <p className="mt-4 text-sm text-red-400">Ошибка загрузки (нет прав или нет связи).</p>}
       {data?.length === 0 && <p className="mt-4 text-sm text-graphite/70">Заказов пока нет.</p>}
       <div className="mt-6 space-y-4">
         {data?.map((o) => (
-          <div key={o.id} className="rounded-lg border border-graphite/10 bg-white/60 p-4 text-sm">
+          <div key={o.id} className="rounded-lg border border-graphite/10 bg-beige p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p><b>{o.number}</b> · {new Date(o.created_at).toLocaleString("ru-RU")}</p>
               <select className="field !w-auto" value={o.status} onChange={(e) => setStatus(o.id, e.target.value)}>

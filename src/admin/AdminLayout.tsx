@@ -5,11 +5,11 @@ export default function AdminLayout() {
   const { session, role, loading, signOut } = useAuth();
   if (loading) return <p className="p-10 text-sm">Загрузка…</p>;
   if (!session) return <Navigate to="/login" replace />;
-  if (!isStaff(role)) return <p className="p-10">Нет доступа. <Link className="underline" to="/">На главную</Link></p>;
+  if (!isStaff(role)) return <p className="p-10">Нет доступа. <Link className="underline" to="/">На главную</Link> · <button className="underline" onClick={signOut}>Выйти</button></p>;
   const cls = ({ isActive }: { isActive: boolean }) => (isActive ? "font-semibold" : "text-graphite/70 hover:text-graphite");
   return (
     <div className="min-h-screen bg-milk">
-      <header className="border-b border-graphite/10 bg-white/60">
+      <header className="border-b border-graphite/10 bg-beige">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
           <nav className="flex gap-5">
             <NavLink to="/admin/orders" className={cls}>Заказы</NavLink>

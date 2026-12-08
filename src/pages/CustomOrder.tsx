@@ -37,7 +37,7 @@ export default function CustomOrder() {
       <textarea className="field" name="params" rows={2} placeholder="Известные параметры (необязательно)" />
       <input className="field" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" />
       <input name="website" className="hidden" tabIndex={-1} autoComplete="off" />
-      {state === "error" && <p className="text-sm text-red-700">Не удалось отправить. Проверьте данные и попробуйте ещё раз.</p>}
+      {state === "error" && <p className="text-sm text-red-400">Не удалось отправить. Проверьте данные и попробуйте ещё раз.</p>}
       <button className="btn btn-dark" disabled={state === "sending"}>{state === "sending" ? "Отправка…" : "Отправить заявку"}</button>
     </form>
   );
