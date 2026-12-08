@@ -26,6 +26,7 @@ export default function Configurator() {
     if (step === 6) {
       if (d.name.trim().length < 2) return "Укажите имя.";
       if (!/^\+?[0-9\s()\-]{7,20}$/.test(d.phone.trim())) return "Проверьте телефон.";
+      if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return "Проверьте email или оставьте поле пустым.";
     }
     return "";
   }
@@ -45,6 +46,12 @@ export default function Configurator() {
     try {
       const r = await fetch(`${functionsUrl}/submit-request`, { method: "POST", body, headers: { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY } });
       if (r.ok) return setState("done");
+      if (r.status === 400) {
+        const j = await r.json().catch(() => ({}));
+        const f = Object.keys(j?.issues?.fieldErrors ?? {});
+        setErr(f.includes("contact") ? "Проверьте контакты: телефон и email (email можно оставить пустым)." : "Проверьте ответы: какое-то поле заполнено неверно или слишком длинное.");
+        setState("idle"); return;
+      }
       setErr(r.status === 429 ? "Слишком много попыток. Подождите несколько минут." : "Не удалось отправить. Проверьте данные и файлы (до 5 файлов, PDF или изображения, до 10 МБ).");
     } catch { setErr("Нет связи с сервером. Попробуйте ещё раз."); }
     setState("idle");

@@ -11,6 +11,10 @@ import Catalog from "./pages/Catalog";
 import Product from "./pages/Product";
 import CustomOrder from "./pages/CustomOrder";
 import Cart from "./pages/Cart";
+import AccountLayout from "./account/AccountLayout";
+import MyOrders from "./account/MyOrders";
+import MyOrder from "./account/MyOrder";
+import Profile from "./account/Profile";
 import Configurator from "./pages/Configurator";
 import Checkout from "./pages/Checkout";
 import CheckoutDone from "./pages/CheckoutDone";
@@ -27,6 +31,12 @@ export default function App() {
       </Route>
       <Route element={<Layout />}>
         <Route path="login" element={<Login />} />
+        <Route path="account" element={<AccountLayout />}>
+          <Route index element={<Navigate to="orders" replace />} />
+          <Route path="orders" element={<MyOrders />} />
+          <Route path="orders/:id" element={<MyOrder />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
         <Route index element={<Home />} />
         <Route path="catalog" element={<Catalog />} />
         <Route path="product/:slug" element={<Product />} />

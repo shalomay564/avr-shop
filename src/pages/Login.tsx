@@ -7,7 +7,7 @@ export default function Login() {
   const { session, role } = useAuth();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
-  if (session && role) return <Navigate to={isStaff(role) ? "/admin" : "/"} replace />;
+  if (session && role) return <Navigate to={isStaff(role) ? "/admin" : "/account"} replace />;
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setMsg("");
