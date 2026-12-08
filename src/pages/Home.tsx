@@ -42,6 +42,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/catalog?cat=avr" className="btn btn-dark">Смотреть АВР-щиты</Link>
               <Link to="/custom-order" className="btn btn-line">Заказать изготовление</Link>
+              <Link to="/configurator" className="btn btn-line">Собрать техзадание</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-2 text-xs">
               {["Проектирование по ТЗ", "Один мастер", "Сроки согласуются лично"].map((t) => <li key={t} className="rounded-full border border-graphite/15 px-3 py-1.5 text-graphite/70">{t}</li>)}

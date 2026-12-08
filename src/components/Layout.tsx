@@ -18,6 +18,7 @@ export default function Layout() {
           </Link>
           <nav className="flex items-center gap-5 text-sm">
             <NavLink to="/catalog" className="transition hover:text-sage">Каталог</NavLink>
+            <NavLink to="/configurator" className="transition hover:text-sage">Конфигуратор</NavLink>
             <NavLink to="/cart" className="transition hover:text-sage">Корзина{count > 0 && <span className="ml-1.5 rounded-full bg-sage px-2 py-0.5 text-xs font-semibold text-milk">{count}</span>}</NavLink>
             <Link to="/custom-order" className="btn btn-dark !py-2">Заказать изготовление</Link>
           </nav>
