@@ -23,18 +23,18 @@ export default function Tasks() {
 
   return (
     <div className="text-sm">
-      <h1 className="text-2xl font-semibold">Задачи</h1>
-      <form onSubmit={add} className="mt-4 flex flex-wrap gap-2"><input className="field max-w-sm" name="title" placeholder="Новая задача" /><input className="field !w-auto" type="date" name="due" aria-label="Срок" /><button className="btn btn-dark !py-2">Добавить</button></form>
-      <label className="mt-4 flex items-center gap-2"><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} className="accent-[#F5A524]" /> Показывать выполненные</label>
-      {isLoading && <p className="mt-4">Загрузка…</p>}
-      {!isLoading && !list.length && <p className="mt-4 text-graphite/70">Открытых задач нет.</p>}
+      <h1 className="text-2xl font-semibold">Завдання</h1>
+      <form onSubmit={add} className="mt-4 flex flex-wrap gap-2"><input className="field max-w-sm" name="title" placeholder="Нове завдання" /><input className="field !w-auto" type="date" name="due" aria-label="Термін" /><button className="btn btn-dark !py-2">Додати</button></form>
+      <label className="mt-4 flex items-center gap-2"><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} className="accent-[#F5A524]" /> Показувати виконані</label>
+      {isLoading && <p className="mt-4">Завантаження…</p>}
+      {!isLoading && !list.length && <p className="mt-4 text-graphite/70">Відкритих завдань немає.</p>}
       <ul className="mt-4 divide-y divide-graphite/10 border-y border-graphite/10">
         {list.map((t) => {
           const overdue = !t.done_at && t.due_at && new Date(t.due_at).getTime() < now;
           return <li key={t.id} className="flex items-center gap-3 py-3">
-            <input type="checkbox" checked={!!t.done_at} onChange={() => toggle(t)} className="accent-[#F5A524]" aria-label="Выполнено" />
+            <input type="checkbox" checked={!!t.done_at} onChange={() => toggle(t)} className="accent-[#F5A524]" aria-label="Виконано" />
             <span className={t.done_at ? "line-through text-graphite/50" : ""}>{t.title}</span>
-            {t.due_at && <span className={`ml-auto ${overdue ? "font-medium text-red-400" : "text-graphite/60"}`}>{overdue ? "Просрочено · " : ""}{new Date(t.due_at).toLocaleDateString("ru-RU")}</span>}
+            {t.due_at && <span className={`ml-auto ${overdue ? "font-medium text-red-400" : "text-graphite/60"}`}>{overdue ? "Прострочено · " : ""}{new Date(t.due_at).toLocaleDateString("uk-UA")}</span>}
           </li>;
         })}
       </ul>

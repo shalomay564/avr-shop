@@ -6,6 +6,7 @@ export type Product = {
   price: number | null; price_on_request: boolean; is_demo: boolean; is_popular: boolean;
   categories: { name: string; slug: string } | null;
   product_images?: { storage_path: string; is_main: boolean; sort: number }[];
+  product_documents?: { documents: { id: string; title: string; type: string; storage_path: string; is_public: boolean } | null }[];
 };
 const COLS = "id,name,slug,short_description,purpose,price,price_on_request,is_demo,is_popular,categories(name,slug),product_images(storage_path,is_main,sort)";
 
@@ -19,7 +20,7 @@ export const useProducts = (opts: { popular?: boolean; q?: string } = {}) =>
 
 export const useProduct = (slug: string) =>
   useQuery({ queryKey: ["product", slug], queryFn: async () => {
-    const { data, error } = await supabase.from("products").select(COLS).eq("slug", slug).maybeSingle();
+    const { data, error } = await supabase.from("products").select(COLS + ",product_documents(documents(id,title,type,storage_path,is_public))").eq("slug", slug).maybeSingle();
     if (error) throw error; return data as unknown as Product | null;
   } });
 
@@ -38,11 +39,13 @@ export const useSettings = () =>
   } });
 
 export const price = (p: Product, cur = "UAH") =>
-  p.price_on_request || p.price == null ? "Цена по запросу"
-    : new Intl.NumberFormat("ru-RU", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(p.price);
+  p.price_on_request || p.price == null ? "Ціна за запитом"
+    : new Intl.NumberFormat("uk-UA", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(p.price);
 
 export const imgUrl = (path: string) => supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
 export const mainImage = (p: Product): string | null => {
   const im = [...(p.product_images ?? [])].sort((a, b) => Number(b.is_main) - Number(a.is_main) || a.sort - b.sort)[0];
   return im ? imgUrl(im.storage_path) : null;
 };
+
+export const docUrl = (path: string) => supabase.storage.from("documents-public").getPublicUrl(path).data.publicUrl;

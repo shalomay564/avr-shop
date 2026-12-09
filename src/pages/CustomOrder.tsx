@@ -1,8 +1,10 @@
 import { FormEvent, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { functionsUrl } from "../lib/supabase";
+import { useSeo } from "../lib/seo";
 
 export default function CustomOrder() {
+  useSeo({ title: "Замовити виготовлення щита", description: "Опишіть завдання, і майстер зв’яжеться з вами для уточнення деталей." });
   const [sp] = useSearchParams(); const product = sp.get("product");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -24,21 +26,21 @@ export default function CustomOrder() {
     } catch { setState("error"); }
   }
 
-  if (state === "done") return <p className="mx-auto max-w-xl px-5 py-20 text-lg">Заявка принята. Мастер свяжется с вами.</p>;
+  if (state === "done") return <p className="mx-auto max-w-xl px-5 py-20 text-lg">Заявку прийнято. Майстер зв’яжеться з вами.</p>;
   return (
     <form onSubmit={submit} className="mx-auto max-w-xl space-y-4 px-5 py-12">
-      <h1 className="text-3xl font-semibold">Заказать изготовление</h1>
-      <p className="text-sm text-graphite/70">Опишите задачу. Технические решения определяет и проверяет специалист.</p>
-      <input className="field" name="name" placeholder="Имя" required minLength={2} />
+      <h1 className="text-3xl font-semibold">Замовити виготовлення</h1>
+      <p className="text-sm text-graphite/70">Опишіть завдання. Технічні рішення визначає й перевіряє фахівець.</p>
+      <input className="field" name="name" placeholder="Ім’я" required minLength={2} />
       <input className="field" name="phone" placeholder="Телефон" required />
-      <input className="field" name="email" type="email" placeholder="Email (необязательно)" />
-      <input className="field" name="panel_type" placeholder="Тип щита (например, АВР)" />
-      <textarea className="field" name="description" rows={4} placeholder="Описание задачи (от 10 символов)" required minLength={10} />
-      <textarea className="field" name="params" rows={2} placeholder="Известные параметры (необязательно)" />
+      <input className="field" name="email" type="email" placeholder="Email (необов’язково)" />
+      <input className="field" name="panel_type" placeholder="Тип щита (наприклад, АВР)" />
+      <textarea className="field" name="description" rows={4} placeholder="Опис завдання (від 10 символів)" required minLength={10} />
+      <textarea className="field" name="params" rows={2} placeholder="Відомі параметри (необов’язково)" />
       <input className="field" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" />
       <input name="website" className="hidden" tabIndex={-1} autoComplete="off" />
-      {state === "error" && <p className="text-sm text-red-400">Не удалось отправить. Проверьте данные и попробуйте ещё раз.</p>}
-      <button className="btn btn-dark" disabled={state === "sending"}>{state === "sending" ? "Отправка…" : "Отправить заявку"}</button>
+      {state === "error" && <p className="text-sm text-red-400">Не вдалося надіслати. Перевірте дані та спробуйте ще раз.</p>}
+      <button className="btn btn-dark" disabled={state === "sending"}>{state === "sending" ? "Надсилання…" : "Надіслати заявку"}</button>
     </form>
   );
 }

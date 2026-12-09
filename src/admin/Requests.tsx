@@ -1,7 +1,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../lib/supabase";
+import { errText } from "../lib/errors";
 
-const ST: Record<string, string> = { new: "Новая", in_progress: "В работе", done: "Выполнена", rejected: "Отклонена" };
+const ST: Record<string, string> = { new: "Нова", in_progress: "В роботі", done: "Виконана", rejected: "Відхилена" };
 
 export default function Requests() {
   const qc = useQueryClient();
@@ -17,30 +18,30 @@ export default function Requests() {
 
   async function setStatus(table: string, id: string, status: string) {
     const { error } = await supabase.from(table).update({ status }).eq("id", id);
-    if (error) alert("Не удалось изменить статус: " + error.message);
+    if (error) alert("Не вдалося змінити статус: " + errText(error));
     qc.invalidateQueries({ queryKey: ["admin-requests"] });
   }
-  const KIND: Record<string, string> = { custom: "Изготовление", consultation: "Консультация", configurator: "Конфигуратор" };
+  const KIND: Record<string, string> = { custom: "Виготовлення", consultation: "Консультація", configurator: "Конфігуратор" };
 
   return (
     <div>
       <h1 className="text-2xl font-semibold">Заявки</h1>
-      {isLoading && <p className="mt-4 text-sm">Загрузка…</p>}
-      {error && <p className="mt-4 text-sm text-red-400">Ошибка загрузки.</p>}
-      {data?.length === 0 && <p className="mt-4 text-sm text-graphite/70">Заявок пока нет.</p>}
+      {isLoading && <p className="mt-4 text-sm">Завантаження…</p>}
+      {error && <p className="mt-4 text-sm text-red-400">Помилка завантаження.</p>}
+      {data?.length === 0 && <p className="mt-4 text-sm text-graphite/70">Заявок поки немає.</p>}
       <div className="mt-6 space-y-4">
         {data?.map((r) => (
           <div key={r.id} className="rounded-lg border border-graphite/10 bg-beige p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p><b>{KIND[r.kind]}</b> · {new Date(r.created_at).toLocaleString("ru-RU")}</p>
+              <p><b>{KIND[r.kind]}</b> · {new Date(r.created_at).toLocaleString("uk-UA")}</p>
               <select className="field !w-auto" value={r.status} onChange={(e) => setStatus(r.table, r.id, e.target.value)}>
                 {Object.entries(ST).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
             <p className="mt-2">{r.clients?.name} · {r.clients?.phone}{r.clients?.email ? ` · ${r.clients.email}` : ""}</p>
-            {[["Тип щита", r.panel_type], ["Описание", r.description], ["Параметры", r.params], ["Назначение", r.purpose],
-              ["Источников", r.sources_count], ["Тип источников", r.sources_type], ["Известные параметры", r.known_params],
-              ["Управление", r.control_method], ["Доп. требования", r.extra_requirements], ["Комментарий", r.comment]]
+            {[["Тип щита", r.panel_type], ["Опис", r.description], ["Параметри", r.params], ["Призначення", r.purpose],
+              ["Джерел", r.sources_count], ["Тип джерел", r.sources_type], ["Відомі параметри", r.known_params],
+              ["Керування", r.control_method], ["Дод. вимоги", r.extra_requirements], ["Коментар", r.comment]]
               .filter(([, v]) => v).map(([k, v]) => <p key={k as string} className="mt-1"><span className="text-graphite/60">{k}:</span> {String(v)}</p>)}
           </div>))}
       </div>

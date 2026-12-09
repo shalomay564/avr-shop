@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
 import type { Product } from "./api";
 
-// Корзина — только интерфейсное состояние. Цены и состав заказа сервер перепроверяет по БД.
+// Кошик — только интерфейсное состояние. Цены и состав заказа сервер перепроверяет по БД.
 export type CartItem = { id: string; slug: string; name: string; price: number | null; qty: number };
 type Ctx = {
   items: CartItem[]; count: number; total: number | null;

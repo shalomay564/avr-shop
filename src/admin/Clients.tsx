@@ -13,11 +13,11 @@ export default function Clients() {
   const list = (data ?? []).filter((c) => !t || [c.name, c.phone, c.email, c.company].some((v) => v?.toLowerCase().includes(t)));
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Клиенты</h1>
-      <input className="field mt-4 max-w-sm" placeholder="Поиск по имени, телефону, email" value={q} onChange={(e) => setQ(e.target.value)} />
-      {isLoading && <p className="mt-4 text-sm">Загрузка…</p>}
-      {error && <p className="mt-4 text-sm text-red-400">Не удалось загрузить клиентов.</p>}
-      {!isLoading && !list.length && <p className="mt-4 text-sm text-graphite/70">Клиентов не найдено.</p>}
+      <h1 className="text-2xl font-semibold">Клієнти</h1>
+      <input className="field mt-4 max-w-sm" placeholder="Пошук за іменем, телефоном, email" value={q} onChange={(e) => setQ(e.target.value)} />
+      {isLoading && <p className="mt-4 text-sm">Завантаження…</p>}
+      {error && <p className="mt-4 text-sm text-red-400">Не вдалося завантажити клієнтів.</p>}
+      {!isLoading && !list.length && <p className="mt-4 text-sm text-graphite/70">Клієнтів не знайдено.</p>}
       <ul className="mt-6 divide-y divide-graphite/10 border-y border-graphite/10 text-sm">
         {list.map((c) => (
           <li key={c.id}><Link to={`/admin/clients/${c.id}`} className="flex flex-wrap justify-between gap-2 py-3 transition hover:bg-beige">

@@ -1,11 +1,12 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import { functionsUrl } from "../lib/supabase";
+import { useSeo } from "../lib/seo";
 
-const PURPOSE = ["Частный дом", "Квартира", "Офис или магазин", "Производство или мастерская", "Насосная, котельная", "Другое"];
-const SOURCES = ["Городская сеть", "Генератор", "Второй ввод от сети", "ИБП или аккумуляторы", "Солнечная станция", "Не знаю"];
-const CONTROL = ["Полностью автоматическое", "Автоматическое с ручным режимом", "С дистанционным управлением или сигнализацией", "Пока не знаю"];
-const STEPS = ["Назначение", "Источники", "Тип источников", "Параметры", "Управление", "Требования", "Контакты", "Комментарий", "Отправка"];
+const PURPOSE = ["Приватний будинок", "Квартира", "Офіс або магазин", "Виробництво або майстерня", "Насосна, котельня", "Інше"];
+const SOURCES = ["Міська мережа", "Генератор", "Другий ввід від мережі", "ДБЖ або акумулятори", "Сонячна станція", "Не знаю"];
+const CONTROL = ["Повністю автоматичне", "Автоматичне з ручним режимом", "З дистанційним керуванням або сигналізацією", "Поки не знаю"];
+const STEPS = ["Призначення", "Джерела", "Тип джерел", "Параметри", "Керування", "Вимоги", "Контакти", "Коментар", "Надсилання"];
 const OPTIONAL = new Set([3, 4, 5, 7]);
 
 type D = { purpose: string; sources_count: string; sources_type: string[]; known_params: string; control_method: string;
@@ -13,6 +14,7 @@ type D = { purpose: string; sources_count: string; sources_type: string[]; known
 const EMPTY: D = { purpose: "", sources_count: "", sources_type: [], known_params: "", control_method: "", extra_requirements: "", name: "", phone: "", email: "", comment: "", website: "" };
 
 export default function Configurator() {
+  useSeo({ title: "Конфігуратор АВР", description: "Покрокове опитування для збору технічного завдання на АВР-щит." });
   const [step, setStep] = useState(0); const [d, setD] = useState<D>(EMPTY);
   const [files, setFiles] = useState<File[]>([]); const [err, setErr] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
@@ -21,12 +23,12 @@ export default function Configurator() {
 
   const chip = (on: boolean) => `rounded-full border px-4 py-2 text-sm transition ${on ? "border-sage bg-sage text-milk" : "border-graphite/25 hover:border-sage"}`;
   function check(): string {
-    if (step === 0 && !d.purpose.trim()) return "Выберите или напишите назначение щита.";
-    if (step === 1 && !(Number(d.sources_count) >= 1 && Number(d.sources_count) <= 10)) return "Укажите число источников от 1 до 10 (если не знаете, поставьте 2).";
+    if (step === 0 && !d.purpose.trim()) return "Оберіть або напишіть призначення щита.";
+    if (step === 1 && !(Number(d.sources_count) >= 1 && Number(d.sources_count) <= 10)) return "Вкажіть кількість джерел від 1 до 10 (якщо не знаєте, поставте 2).";
     if (step === 6) {
-      if (d.name.trim().length < 2) return "Укажите имя.";
-      if (!/^\+?[0-9\s()\-]{7,20}$/.test(d.phone.trim())) return "Проверьте телефон.";
-      if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return "Проверьте email или оставьте поле пустым.";
+      if (d.name.trim().length < 2) return "Вкажіть ім’я.";
+      if (!/^\+?[0-9\s()\-]{7,20}$/.test(d.phone.trim())) return "Перевірте телефон.";
+      if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return "Перевірте email або залиште поле порожнім.";
     }
     return "";
   }
@@ -49,67 +51,67 @@ export default function Configurator() {
       if (r.status === 400) {
         const j = await r.json().catch(() => ({}));
         const f = Object.keys(j?.issues?.fieldErrors ?? {});
-        setErr(f.includes("contact") ? "Проверьте контакты: телефон и email (email можно оставить пустым)." : "Проверьте ответы: какое-то поле заполнено неверно или слишком длинное.");
+        setErr(f.includes("contact") ? "Перевірте контакти: телефон і email (email можна залишити порожнім)." : "Перевірте відповіді: якесь поле заповнено неправильно або воно задовге.");
         setState("idle"); return;
       }
-      setErr(r.status === 429 ? "Слишком много попыток. Подождите несколько минут." : "Не удалось отправить. Проверьте данные и файлы (до 5 файлов, PDF или изображения, до 10 МБ).");
-    } catch { setErr("Нет связи с сервером. Попробуйте ещё раз."); }
+      setErr(r.status === 429 ? "Забагато спроб. Зачекайте кілька хвилин." : "Не вдалося надіслати. Перевірте дані та файли (до 5 файлів, PDF або зображення, до 10 МБ).");
+    } catch { setErr("Немає зв’язку із сервером. Спробуйте ще раз."); }
     setState("idle");
   }
 
   if (state === "done") return (
-    <div className="mx-auto max-w-xl px-5 py-20"><h1 className="text-3xl font-semibold">Заявка принята</h1>
-      <p className="mt-3 text-graphite/75">Мастер изучит ваши ответы и свяжется с вами, чтобы уточнить детали.</p>
-      <Link to="/" className="btn btn-line mt-8">На главную</Link></div>);
+    <div className="mx-auto max-w-xl px-5 py-20"><h1 className="text-3xl font-semibold">Заявку прийнято</h1>
+      <p className="mt-3 text-graphite/75">Майстер вивчить ваші відповіді та зв’яжеться з вами, щоб уточнити деталі.</p>
+      <Link to="/" className="btn btn-line mt-8">На головну</Link></div>);
 
   return (
     <form onSubmit={send} className="mx-auto max-w-2xl px-5 py-12">
-      <h1 className="text-3xl font-semibold">Конфигуратор АВР</h1>
+      <h1 className="text-3xl font-semibold">Конфігуратор АВР</h1>
       <p className="mt-3 rounded-md border border-graphite/15 bg-beige p-3 text-sm text-graphite/80">
-        Конфигуратор собирает исходные требования и не выполняет автоматическое проектирование. Итоговые технические решения, подбор оборудования и параметры защиты определяются и проверяются специалистом.</p>
-      <div className="mt-6" aria-label={`Шаг ${step + 1} из ${STEPS.length}`}>
+        Конфігуратор збирає вихідні вимоги й не виконує автоматичного проєктування. Остаточні технічні рішення, добір обладнання та параметри захисту визначає й перевіряє фахівець.</p>
+      <div className="mt-6" aria-label={`Крок ${step + 1} з ${STEPS.length}`}>
         <div className="h-1.5 w-full rounded bg-stone"><div className="h-1.5 rounded bg-sage transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
-        <p className="mt-2 text-sm text-graphite/60">Шаг {step + 1} из {STEPS.length}: {STEPS[step]}</p>
+        <p className="mt-2 text-sm text-graphite/60">Крок {step + 1} з {STEPS.length}: {STEPS[step]}</p>
       </div>
 
       <div className="mt-6 space-y-4">
-        {step === 0 && <><h2 className="text-xl font-medium">Для чего нужен щит?</h2>
+        {step === 0 && <><h2 className="text-xl font-medium">Для чого потрібен щит?</h2>
           <div className="flex flex-wrap gap-2">{PURPOSE.map((p) => <button type="button" key={p} className={chip(d.purpose === p)} onClick={() => set("purpose", p)}>{p}</button>)}</div>
-          <input className="field" placeholder="Или опишите своими словами" maxLength={500} value={PURPOSE.includes(d.purpose) ? "" : d.purpose} onChange={(e) => set("purpose", e.target.value)} /></>}
-        {step === 1 && <><h2 className="text-xl font-medium">Сколько источников питания?</h2>
+          <input className="field" placeholder="Або опишіть своїми словами" maxLength={500} value={PURPOSE.includes(d.purpose) ? "" : d.purpose} onChange={(e) => set("purpose", e.target.value)} /></>}
+        {step === 1 && <><h2 className="text-xl font-medium">Скільки джерел живлення?</h2>
           <div className="flex flex-wrap gap-2">{["2", "3", "4"].map((n) => <button type="button" key={n} className={chip(d.sources_count === n)} onClick={() => set("sources_count", n)}>{n}</button>)}</div>
-          <input className="field max-w-[10rem]" type="number" min={1} max={10} placeholder="Другое число" value={d.sources_count} onChange={(e) => set("sources_count", e.target.value)} /></>}
-        {step === 2 && <><h2 className="text-xl font-medium">Какие это источники?</h2><p className="text-sm text-graphite/60">Можно выбрать несколько или пропустить.</p>
+          <input className="field max-w-[10rem]" type="number" min={1} max={10} placeholder="Інше число" value={d.sources_count} onChange={(e) => set("sources_count", e.target.value)} /></>}
+        {step === 2 && <><h2 className="text-xl font-medium">Які це джерела?</h2><p className="text-sm text-graphite/60">Можна обрати кілька або пропустити.</p>
           <div className="flex flex-wrap gap-2">{SOURCES.map((s) => <button type="button" key={s} className={chip(d.sources_type.includes(s))} onClick={() => toggle(s)}>{s}</button>)}</div></>}
-        {step === 3 && <><h2 className="text-xl font-medium">Что известно о сети или мощности?</h2><p className="text-sm text-graphite/60">Любые данные, которые у вас есть. Можно пропустить, мастер уточнит сам.</p>
-          <textarea className="field" rows={4} maxLength={2000} value={d.known_params} onChange={(e) => set("known_params", e.target.value)} placeholder="Например: однофазная или трёхфазная сеть, примерная мощность, что нужно запитать" /></>}
-        {step === 4 && <><h2 className="text-xl font-medium">Как должен управляться щит?</h2>
+        {step === 3 && <><h2 className="text-xl font-medium">Що відомо про мережу або потужність?</h2><p className="text-sm text-graphite/60">Будь-які дані, які у вас є. Можна пропустити, майстер уточнить сам.</p>
+          <textarea className="field" rows={4} maxLength={2000} value={d.known_params} onChange={(e) => set("known_params", e.target.value)} placeholder="Наприклад: однофазна чи трифазна мережа, орієнтовна потужність, що потрібно живити" /></>}
+        {step === 4 && <><h2 className="text-xl font-medium">Як має керуватися щит?</h2>
           <div className="flex flex-wrap gap-2">{CONTROL.map((c) => <button type="button" key={c} className={chip(d.control_method === c)} onClick={() => set("control_method", c)}>{c}</button>)}</div></>}
-        {step === 5 && <><h2 className="text-xl font-medium">Дополнительные требования</h2>
-          <textarea className="field" rows={4} maxLength={2000} value={d.extra_requirements} onChange={(e) => set("extra_requirements", e.target.value)} placeholder="Место установки, размеры, особые условия. Можно пропустить." /></>}
-        {step === 6 && <><h2 className="text-xl font-medium">Как с вами связаться?</h2>
-          <input className="field" placeholder="Имя" autoComplete="name" value={d.name} onChange={(e) => set("name", e.target.value)} />
+        {step === 5 && <><h2 className="text-xl font-medium">Додаткові вимоги</h2>
+          <textarea className="field" rows={4} maxLength={2000} value={d.extra_requirements} onChange={(e) => set("extra_requirements", e.target.value)} placeholder="Місце встановлення, розміри, особливі умови. Можна пропустити." /></>}
+        {step === 6 && <><h2 className="text-xl font-medium">Як з вами зв’язатися?</h2>
+          <input className="field" placeholder="Ім’я" autoComplete="name" value={d.name} onChange={(e) => set("name", e.target.value)} />
           <input className="field" placeholder="Телефон" autoComplete="tel" value={d.phone} onChange={(e) => set("phone", e.target.value)} />
-          <input className="field" type="email" placeholder="Email (необязательно)" autoComplete="email" value={d.email} onChange={(e) => set("email", e.target.value)} />
+          <input className="field" type="email" placeholder="Email (необов’язково)" autoComplete="email" value={d.email} onChange={(e) => set("email", e.target.value)} />
           <input className="hidden" tabIndex={-1} autoComplete="off" value={d.website} onChange={(e) => set("website", e.target.value)} aria-hidden /></>}
-        {step === 7 && <><h2 className="text-xl font-medium">Комментарий и файлы</h2><p className="text-sm text-graphite/60">Фото места, схемы, технические условия. До 5 файлов, PDF или изображения. Можно пропустить.</p>
-          <textarea className="field" rows={3} maxLength={1000} value={d.comment} onChange={(e) => set("comment", e.target.value)} placeholder="Комментарий" />
+        {step === 7 && <><h2 className="text-xl font-medium">Коментар і файли</h2><p className="text-sm text-graphite/60">Фото місця, схеми, технічні умови. До 5 файлів, PDF або зображення. Можна пропустити.</p>
+          <textarea className="field" rows={3} maxLength={1000} value={d.comment} onChange={(e) => set("comment", e.target.value)} placeholder="Коментар" />
           <input className="field" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setFiles(Array.from(e.target.files ?? []).slice(0, 5))} /></>}
-        {step === 8 && <><h2 className="text-xl font-medium">Проверьте и отправьте</h2>
+        {step === 8 && <><h2 className="text-xl font-medium">Перевірте й надішліть</h2>
           <dl className="divide-y divide-graphite/10 rounded-md border border-graphite/10 bg-beige text-sm">
-            {[["Назначение", d.purpose], ["Источников", d.sources_count], ["Тип источников", d.sources_type.join(", ")], ["Параметры", d.known_params],
-              ["Управление", d.control_method], ["Требования", d.extra_requirements], ["Контакты", `${d.name}, ${d.phone}${d.email ? ", " + d.email : ""}`],
-              ["Комментарий", d.comment], ["Файлы", files.map((f) => f.name).join(", ")]].map(([k, v]) => (
-              <div key={k} className="flex gap-4 p-3"><dt className="w-32 flex-none text-graphite/60">{k}</dt><dd>{v || "не указано"}</dd></div>))}
+            {[["Призначення", d.purpose], ["Джерел", d.sources_count], ["Тип джерел", d.sources_type.join(", ")], ["Параметри", d.known_params],
+              ["Керування", d.control_method], ["Вимоги", d.extra_requirements], ["Контакти", `${d.name}, ${d.phone}${d.email ? ", " + d.email : ""}`],
+              ["Коментар", d.comment], ["Файли", files.map((f) => f.name).join(", ")]].map(([k, v]) => (
+              <div key={k} className="flex gap-4 p-3"><dt className="w-32 flex-none text-graphite/60">{k}</dt><dd>{v || "не вказано"}</dd></div>))}
           </dl></>}
       </div>
 
       {err && <p role="alert" className="mt-4 text-sm text-red-400">{err}</p>}
       <div className="mt-8 flex flex-wrap items-center gap-3">
         {step > 0 && <button type="button" className="btn btn-line" onClick={() => { setErr(""); setStep(step - 1); }}>Назад</button>}
-        {step < 8 && <button type="button" className="btn btn-dark" onClick={next}>Далее</button>}
-        {step < 8 && OPTIONAL.has(step) && <button type="button" className="text-sm underline" onClick={() => { setErr(""); setStep(step + 1); }}>Пропустить</button>}
-        {step === 8 && <button className="btn btn-dark" disabled={state === "sending"}>{state === "sending" ? "Отправка…" : "Отправить заявку"}</button>}
+        {step < 8 && <button type="button" className="btn btn-dark" onClick={next}>Далі</button>}
+        {step < 8 && OPTIONAL.has(step) && <button type="button" className="text-sm underline" onClick={() => { setErr(""); setStep(step + 1); }}>Пропустити</button>}
+        {step === 8 && <button className="btn btn-dark" disabled={state === "sending"}>{state === "sending" ? "Надсилання…" : "Надіслати заявку"}</button>}
       </div>
     </form>
   );
